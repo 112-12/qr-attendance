@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>學生簽到</title>
+
+<script src="https://unpkg.com/html5-qrcode"></script>
+
+<style>
+
+body{
+    font-family:Microsoft JhengHei;
+    text-align:center;
+    margin-top:20px;
+}
+
+#reader{
+    width:400px;
+    margin:auto;
+}
+
+.result{
+    margin-top:20px;
+    font-size:20px;
+    color:green;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h2>QR Code 學生簽到系統</h2>
+
+<div id="reader"></div>
+
+<div id="result" class="result"></div>
+
+<script>
+
+function onScanSuccess(decodedText){
+
+document.getElementById("result").innerHTML =
+"簽到成功<br>" + decodedText;
+
+html5QrcodeScanner.clear();
+
+sendToGAS(decodedText);
+
+}
+
+const html5QrcodeScanner =
+new Html5QrcodeScanner(
+"reader",
+{
+fps:10,
+qrbox:250
+}
+);
+
+html5QrcodeScanner.render(onScanSuccess);
+
+function sendToGAS(qrData){
+
+fetch("你的GAS網址",{
+
+method:"POST",
+
+headers:{
+"Content-Type":"application/json"
+},
+
+body:JSON.stringify({
+qrcode:qrData
+})
+
+})
+.then(r=>r.text())
+.then(msg=>{
+
+console.log(msg);
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
