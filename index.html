@@ -89,3 +89,25 @@ console.log(msg);
 
 </body>
 </html>
+
+<button onclick="testSend()">
+測試送資料
+</button>
+
+<script>
+function testSend(){
+
+  fetch("你的WebApp網址",{
+    method:"POST",
+    headers:{
+      "Content-Type":"application/json"
+    },
+    body:JSON.stringify({
+      qrcode:"測試資料"
+    })
+  })
+  .then(r=>r.text())
+  .then(msg=>alert(msg));
+
+}
+</script>
